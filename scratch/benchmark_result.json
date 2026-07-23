@@ -1,0 +1,228 @@
+{
+  "fileStats": [
+    {
+      "name": "ao-gpu-v2.js",
+      "sizeKb": "15.9",
+      "lines": 357,
+      "classes": 1,
+      "functions": 4
+    },
+    {
+      "name": "ao-gpu.js",
+      "sizeKb": "32.0",
+      "lines": 860,
+      "classes": 1,
+      "functions": 14
+    },
+    {
+      "name": "ao-loader.js",
+      "sizeKb": "10.4",
+      "lines": 211,
+      "classes": 0,
+      "functions": 7
+    },
+    {
+      "name": "ao-neural.js",
+      "sizeKb": "12.5",
+      "lines": 353,
+      "classes": 0,
+      "functions": 5
+    },
+    {
+      "name": "ao-optimizer.js",
+      "sizeKb": "14.8",
+      "lines": 403,
+      "classes": 0,
+      "functions": 4
+    },
+    {
+      "name": "ao-pipe1.js",
+      "sizeKb": "13.1",
+      "lines": 270,
+      "classes": 0,
+      "functions": 3
+    },
+    {
+      "name": "ao-pipe2-3.js",
+      "sizeKb": "26.2",
+      "lines": 565,
+      "classes": 1,
+      "functions": 6
+    },
+    {
+      "name": "ao-pipe4.js",
+      "sizeKb": "17.3",
+      "lines": 344,
+      "classes": 0,
+      "functions": 6
+    },
+    {
+      "name": "ao-pipe5-v2.js",
+      "sizeKb": "15.1",
+      "lines": 374,
+      "classes": 1,
+      "functions": 2
+    },
+    {
+      "name": "ao-pipe5.js",
+      "sizeKb": "20.5",
+      "lines": 495,
+      "classes": 1,
+      "functions": 2
+    },
+    {
+      "name": "ao-pipe6-v2.js",
+      "sizeKb": "8.1",
+      "lines": 178,
+      "classes": 1,
+      "functions": 2
+    },
+    {
+      "name": "ao-pipe6.js",
+      "sizeKb": "105.7",
+      "lines": 2171,
+      "classes": 1,
+      "functions": 14
+    },
+    {
+      "name": "ao-pipe7.js",
+      "sizeKb": "29.1",
+      "lines": 597,
+      "classes": 1,
+      "functions": 3
+    },
+    {
+      "name": "ao-worker.js",
+      "sizeKb": "23.6",
+      "lines": 585,
+      "classes": 0,
+      "functions": 9
+    },
+    {
+      "name": "favicon .ico",
+      "sizeKb": "68.8",
+      "lines": 270,
+      "classes": 0,
+      "functions": 0
+    },
+    {
+      "name": "index.html",
+      "sizeKb": "1655.2",
+      "lines": 37720,
+      "classes": 205,
+      "functions": 63
+    }
+  ],
+  "totalLines": 45753,
+  "totalBytes": 2117716,
+  "gpuBenchmark": {
+    "resolution": "256x256",
+    "iterations": 50,
+    "totalMs": "4030.23",
+    "msPerFrame": "80.605",
+    "fps": "12.4"
+  },
+  "langBenchmark": {
+    "runs": 3000,
+    "totalTokens": 49000,
+    "totalMs": "2.13",
+    "tokensPerSec": "22989584"
+  },
+  "graphBenchmark": {
+    "ops": 10000,
+    "totalMs": "5.58",
+    "opsPerSec": "1792886"
+  },
+  "sageLog": [
+    {
+      "step": 1,
+      "concepts": 120,
+      "avgDepth": "0.262",
+      "sageIndex": "21.84",
+      "velocity": "21.84",
+      "acceleration": "21.84",
+      "pruned": 0
+    },
+    {
+      "step": 2,
+      "concepts": 240,
+      "avgDepth": "0.265",
+      "sageIndex": "22.09",
+      "velocity": "0.25",
+      "acceleration": "-21.58",
+      "pruned": 0
+    },
+    {
+      "step": 3,
+      "concepts": 360,
+      "avgDepth": "0.268",
+      "sageIndex": "22.34",
+      "velocity": "0.25",
+      "acceleration": "-0.01",
+      "pruned": 0
+    },
+    {
+      "step": 4,
+      "concepts": 114,
+      "avgDepth": "0.660",
+      "sageIndex": "463.05",
+      "velocity": "440.71",
+      "acceleration": "440.46",
+      "pruned": 366
+    },
+    {
+      "step": 5,
+      "concepts": 194,
+      "avgDepth": "0.714",
+      "sageIndex": "367.89",
+      "velocity": "-95.15",
+      "acceleration": "-535.86",
+      "pruned": 40
+    },
+    {
+      "step": 6,
+      "concepts": 271,
+      "avgDepth": "0.731",
+      "sageIndex": "323.87",
+      "velocity": "-44.02",
+      "acceleration": "51.13",
+      "pruned": 43
+    },
+    {
+      "step": 7,
+      "concepts": 351,
+      "avgDepth": "0.737",
+      "sageIndex": "293.92",
+      "velocity": "-29.95",
+      "acceleration": "14.08",
+      "pruned": 40
+    },
+    {
+      "step": 8,
+      "concepts": 429,
+      "avgDepth": "0.746",
+      "sageIndex": "278.30",
+      "velocity": "-15.62",
+      "acceleration": "14.33",
+      "pruned": 42
+    },
+    {
+      "step": 9,
+      "concepts": 512,
+      "avgDepth": "0.756",
+      "sageIndex": "265.87",
+      "velocity": "-12.43",
+      "acceleration": "3.19",
+      "pruned": 37
+    },
+    {
+      "step": 10,
+      "concepts": 589,
+      "avgDepth": "0.761",
+      "sageIndex": "258.25",
+      "velocity": "-7.62",
+      "acceleration": "4.81",
+      "pruned": 43
+    }
+  ]
+}
