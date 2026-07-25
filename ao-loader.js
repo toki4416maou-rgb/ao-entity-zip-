@@ -25,6 +25,8 @@
     const JS_FILES = [
         'ao-gpu.js',
         'ao-gpu-v2.js',
+        'ao-spatial-renderer.js',
+        'ao-memory-optimizer.js',
         'ao-worker.js',
         'ao-neural.js',
         'ao-pipe1.js',
