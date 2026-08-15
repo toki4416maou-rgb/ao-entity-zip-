@@ -22,104 +22,11 @@
     <script src="ao-spatial-renderer.js"></script>
     <script src="ao-memory-optimizer.js"></script>
 
-    <!-- ================================================================
-         認証 & 課金ゲート設定
-         GAS_URLはデプロイ後に取得したWebアプリURLに変更してください
-         （Google Cloud Console・クレジットカード不要）
-    ================================================================ -->
     <script>
-      const GAS_URL    = 'https://script.google.com/macros/s/AKfycbxMfNlzT_KvSLBJ5VFTQyRovfeyPnP5lIPrrmVuro8Op-aL_SplE3qU3gpi4e6nUaum/exec'; // ← GASデプロイURLに変更
-      // PayPal購読完了後にこのページに戻ってくる（subscription_idが付いてくる）
-      const _aoPageUrl  = location.origin + location.pathname;
-      const PAYPAL_LINK =
-        'https://www.paypal.com/webapps/billing/plans/subscribe' +
-        '?plan_id=P-3MT36199SM738773GNHGPVFI' +
-        '&return_url=' + encodeURIComponent(_aoPageUrl + '?pp_return=1') +
-        '&cancel_url=' + encodeURIComponent(_aoPageUrl + '?pp_cancel=1');
-
-      window._aoUser      = null;
-      window._aoAuthReady = false;
+      function getUserStorageKey(base) {
+        return base;
+      }
     </script>
-
-    <style>
-      /* ===================== 認証オーバーレイ ===================== */
-      #ao-auth-overlay {
-        position: fixed; inset: 0; z-index: 99999;
-        background: linear-gradient(135deg, #0a0a1a 0%, #2d1b4e 50%, #0a0a1a 100%);
-        display: flex; align-items: center; justify-content: center;
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      }
-      #ao-auth-box {
-        background: rgba(255,255,255,0.05);
-        border: 1px solid rgba(168,85,247,0.4);
-        border-radius: 1.5rem;
-        padding: 2.5rem 2rem;
-        max-width: 400px; width: 90%;
-        text-align: center;
-        backdrop-filter: blur(20px);
-        box-shadow: 0 0 60px rgba(168,85,247,0.2);
-      }
-      #ao-auth-title {
-        font-size: 2rem; font-weight: bold;
-        background: linear-gradient(to right, #c084fc, #f9a8d4, #fbbf24);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin-bottom: 0.5rem;
-      }
-      #ao-auth-subtitle { font-size: 0.8rem; color: #9ca3af; margin-bottom: 1.5rem; }
-      #ao-auth-status   { font-size: 0.85rem; color: #d8b4fe; margin: 0.75rem 0; min-height: 1.2em; }
-      .ao-auth-input {
-        width: 100%; padding: 0.65rem 1rem;
-        background: rgba(255,255,255,0.08);
-        border: 1px solid rgba(168,85,247,0.4);
-        border-radius: 0.65rem; color: white;
-        font-size: 0.95rem; margin-bottom: 0.6rem;
-        outline: none; box-sizing: border-box;
-        transition: border-color 0.2s;
-      }
-      .ao-auth-input:focus { border-color: #c084fc; }
-      .ao-auth-input::placeholder { color: #6b7280; }
-      .ao-auth-btn {
-        width: 100%; padding: 0.7rem 1rem;
-        border: none; border-radius: 0.65rem;
-        font-size: 0.9rem; font-weight: 600;
-        cursor: pointer; transition: all 0.2s;
-        margin-bottom: 0.5rem;
-      }
-      .ao-auth-btn-primary {
-        background: linear-gradient(135deg, #7c3aed, #a855f7);
-        color: white;
-        box-shadow: 0 4px 15px rgba(124,58,237,0.4);
-      }
-      .ao-auth-btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
-      .ao-auth-btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
-      #ao-auth-paypal-btn {
-        width: 100%; padding: 0.7rem 1rem;
-        background: linear-gradient(135deg, #009cde, #012169);
-        color: white; border: none; border-radius: 0.65rem;
-        font-size: 0.9rem; font-weight: 600;
-        cursor: pointer; transition: all 0.2s; margin-top: 0.5rem;
-        display: flex; align-items: center; justify-content: center; gap: 0.5rem;
-        box-shadow: 0 4px 15px rgba(0,156,222,0.3);
-      }
-      #ao-auth-paypal-btn:hover { opacity: 0.9; transform: translateY(-1px); }
-      #ao-auth-logout {
-        font-size: 0.75rem; color: #6b7280; cursor: pointer;
-        margin-top: 1.25rem; text-decoration: underline; display: none;
-      }
-      #ao-auth-spinner {
-        display: none; width: 32px; height: 32px; margin: 0.25rem auto;
-        border: 3px solid rgba(168,85,247,0.2);
-        border-top-color: #c084fc; border-radius: 50%;
-        animation: ao-spin 0.8s linear infinite;
-      }
-      @keyframes ao-spin { to { transform: rotate(360deg); } }
-      .ao-auth-hidden { display: none !important; }
-      .ao-auth-divider {
-        font-size: 0.72rem; color: #4b5563; margin: 0.5rem 0;
-      }
-    </style>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -951,13 +858,7 @@
                 padding: 0.65rem 0.5rem;
             }
 
-            /* 認証オーバーレイ */
-            #ao-auth-box {
-                padding: 2rem 1.25rem;
-            }
-            #ao-auth-title {
-                font-size: 1.6rem;
-            }
+
         }
 
         /* 極小画面（〜480px）向け追加調整 */
@@ -976,302 +877,7 @@
 </head>
 <body>
 
-<!-- ===================== 認証オーバーレイ ===================== -->
-<div id="ao-auth-overlay">
-  <div id="ao-auth-box">
-    <div id="ao-auth-title">Ao</div>
-    <div id="ao-auth-subtitle">v26.5.0 · Acoustic Perception Layer</div>
 
-    <div id="ao-auth-spinner"></div>
-    <div id="ao-auth-status">メールアドレスを入力してください</div>
-
-    <!-- STEP 1: メールアドレス入力 -->
-    <div id="ao-step-email">
-      <input id="ao-email-input" class="ao-auth-input" type="email"
-             placeholder="PayPalに登録したメールアドレス" autocomplete="email">
-      <button class="ao-auth-btn ao-auth-btn-primary" onclick="aoLogin()">
-        ログイン
-      </button>
-    </div>
-
-    <!-- 未購読の場合に表示するPayPalボタン -->
-    <!-- 未購読: PayPalへ誘導 -->
-    <div id="ao-auth-paypal-wrap" class="ao-auth-hidden">
-      <div style="font-size:0.85rem;color:#f9a8d4;margin-bottom:0.75rem;">
-        このメールアドレスは有効なサブスクリプションがありません。<br>
-        月額プランに加入してご利用ください。
-      </div>
-      <div id="paypal-button-container"></div>
-      <script>
-        function initPayPalBtn() {
-          var returnTargetUrl = window.location.origin + window.location.pathname + '?pp_return=1';
-          paypal.Buttons({
-            style: {
-              shape: 'rect',
-              color: 'gold',
-              layout: 'vertical',
-              label: 'subscribe'
-            },
-            createSubscription: function(data, actions) {
-              return actions.subscription.create({
-                plan_id: 'P-3MT36199SM738773GNHGPVFI'
-              });
-            },
-            onApprove: function(data, actions) {
-              window.location.href = returnTargetUrl;
-            }
-          }).render('#paypal-button-container');
-        }
-        var sdkScript = document.createElement('script');
-        sdkScript.src = 'https://www.paypal.com/sdk/js?client-id=AVmxoq2kPDYwoPn2TB4FY9mqH1cnib04M8Vmw_ksRhiSYYdqTTXmKVFQqkPlsdugJTSqH1c3Gsn-Dczb&vault=true&intent=subscription&disable-funding=card,credit,venmo';
-        sdkScript.onload = initPayPalBtn;
-        document.head.appendChild(sdkScript);
-      </script>
-      <div style="font-size:0.72rem;color:#6b7280;margin-top:0.5rem;">
-        ※ 加入後、自動でこのページに戻ります
-      </div>
-      <div class="ao-auth-divider" style="margin-top:0.75rem;">
-        <span onclick="aoBackToEmail()" style="cursor:pointer;color:#7c3aed;">← 別のメールで試す</span>
-      </div>
-    </div>
-
-    <!-- PayPal購読完了リダイレクト後の即時登録UI -->
-    <div id="ao-auth-pp-return" class="ao-auth-hidden">
-      <div style="font-size:0.9rem;color:#86efac;margin-bottom:1rem;">
-        ✓ PayPal購読が完了しました！<br>
-        <span style="font-size:0.78rem;color:#9ca3af;">メールアドレスを入力して登録を完了してください</span>
-      </div>
-      <input id="ao-pp-email-input" class="ao-auth-input" type="email"
-             placeholder="PayPalに登録したメールアドレス">
-      <button class="ao-auth-btn ao-auth-btn-primary" onclick="aoActivateAfterPaypal()">
-        登録を完了する
-      </button>
-    </div>
-
-    <div id="ao-auth-logout" onclick="aoLogout()">別のアカウントでログイン</div>
-  </div>
-</div>
-
-<script>
-// ================================================================
-//  PayPalメール照合ログインロジック（メール送信なし）
-// ================================================================
-
-// ── ログイン: PayPalメアドをそのまま照合 ──
-async function aoLogin() {
-  const email = document.getElementById('ao-email-input').value.trim().toLowerCase();
-  if (!email || !email.includes('@')) {
-    setAuthStatus('正しいメールアドレスを入力してください', false);
-    return;
-  }
-  setAuthStatus('確認中...', true);
-
-  try {
-    const res  = await fetch(GAS_URL + '?action=login&email=' + encodeURIComponent(email));
-    const data = await res.json();
-
-    if (data.ok) {
-      window._aoUser = { email: data.email, sessionToken: data.sessionToken };
-      localStorage.setItem('ao_user', JSON.stringify(window._aoUser));
-      setAuthStatus('ログイン完了: ' + data.email, false);
-      document.getElementById('ao-auth-logout').style.display = 'block';
-      await loadCloudData();
-      showApp();
-
-    } else if (data.error === 'not_found' || data.error === 'cancelled' ||
-               data.error === 'expired'   || data.error === 'inactive') {
-      setAuthStatus('', false);
-      document.getElementById('ao-step-email').classList.add('ao-auth-hidden');
-      document.getElementById('ao-auth-paypal-wrap').classList.remove('ao-auth-hidden');
-
-    } else {
-      setAuthStatus('エラー: ' + data.error, false);
-    }
-  } catch(err) {
-    setAuthStatus('通信エラー。GAS URLを確認してください。', false);
-    console.error('[Auth login]', err);
-  }
-}
-
-// ── Enterキー対応 ──
-document.getElementById('ao-email-input').addEventListener('keydown', e => {
-  if (e.key === 'Enter') aoLogin();
-});
-
-// ── メール入力に戻る ──
-function aoBackToEmail() {
-  document.getElementById('ao-step-email').classList.remove('ao-auth-hidden');
-  document.getElementById('ao-auth-paypal-wrap').classList.add('ao-auth-hidden');
-  setAuthStatus('メールアドレスを入力してください', false);
-}
-
-// ── セッション復元（ページリロード時）──
-(function restoreSession() {
-  // Blob起動時: セッションがHTMLに埋め込まれている場合
-  if (window._aoUser && window._aoUser.email) {
-    setAuthStatus('セッション復元中...', true);
-    document.getElementById('ao-step-email').classList.add('ao-auth-hidden');
-    document.getElementById('ao-auth-logout').style.display = 'block';
-    try { localStorage.setItem('ao_user', JSON.stringify(window._aoUser)); } catch(_) {}
-    loadCloudData().then(() => showApp());
-    return;
-  }
-  const saved = localStorage.getItem('ao_user');
-  if (!saved) return;
-  try {
-    window._aoUser = JSON.parse(saved);
-    setAuthStatus('セッション復元中...', true);
-    document.getElementById('ao-step-email').classList.add('ao-auth-hidden');
-    document.getElementById('ao-auth-logout').style.display = 'block';
-    loadCloudData().then(() => showApp());
-  } catch(_) {
-    localStorage.removeItem('ao_user');
-  }
-})();
-
-// ── アプリ表示 ──
-async function showApp() {
-  // 二重起動防止
-  if (window._aoAppStarted) return;
-  window._aoAppStarted = true;
-  document.getElementById('ao-auth-overlay').style.display = 'none';
-  window._aoAuthReady = true;
-  if (typeof window._aoStartApp === 'function') window._aoStartApp();
-}
-
-// ── ログアウト ──
-function aoLogout() {
-  localStorage.removeItem('ao_user');
-  window._aoUser = null;
-  location.reload();
-}
-
-// ── ユーザー別ストレージキー ──
-function getUserStorageKey(base) {
-  if (window._aoUser && window._aoUser.email) {
-    return base + '_' + window._aoUser.email.replace(/[^a-zA-Z0-9]/g, '_');
-  }
-  return base;
-}
-
-// ── クラウドからデータ読み込み ──
-async function loadCloudData() {
-  if (!window._aoUser || GAS_URL === 'YOUR_GAS_WEB_APP_URL_HERE') return;
-  try {
-    const { email, sessionToken } = window._aoUser;
-    const res  = await fetch(
-      GAS_URL +
-      '?action=load' +
-      '&email='        + encodeURIComponent(email) +
-      '&sessionToken=' + encodeURIComponent(sessionToken)
-    );
-    const data = await res.json();
-    if (data.ok && data.data) {
-      const key = getUserStorageKey('ao_v26_6_0_state');
-      localStorage.setItem(key, JSON.stringify(data.data));
-      console.log('[Cloud] データ読み込み完了:', email);
-    } else if (!data.ok && ['cancelled', 'expired', 'inactive', 'not_found'].includes(data.error)) {
-      localStorage.removeItem('ao_user');
-      window._aoUser = null;
-      document.getElementById('ao-auth-overlay').style.display = 'flex';
-      document.getElementById('ao-step-email').classList.add('ao-auth-hidden');
-      document.getElementById('ao-auth-paypal-wrap').classList.remove('ao-auth-hidden');
-    }
-  } catch(err) {
-    console.warn('[Cloud] 読み込み失敗:', err);
-  }
-}
-
-// ── クラウドへデータ保存 ──
-async function saveCloudData(dataObj) {
-  // GASへのクラウド保存は無効化（localStorageで完結）
-  return;
-}
-
-// ── UI ヘルパー ──
-function setAuthStatus(msg, spinning) {
-  document.getElementById('ao-auth-status').textContent = msg;
-  document.getElementById('ao-auth-spinner').style.display = spinning ? 'block' : 'none';
-}
-
-// ── PayPalボタン: 現在のメールをセッションに保存してから遷移 ──
-function aoOpenPaypal() {
-  // メール入力済みなら保存しておく（戻ってきた後に再利用）
-  const email = document.getElementById('ao-email-input').value.trim().toLowerCase();
-  if (email) sessionStorage.setItem('ao_pending_email', email);
-  location.href = PAYPAL_LINK;
-}
-
-// ── PayPal購読完了リダイレクト後の即時登録 ──
-async function aoActivateAfterPaypal() {
-  const email = document.getElementById('ao-pp-email-input').value.trim().toLowerCase();
-  const subId = new URLSearchParams(location.search).get('subscription_id') || '';
-  if (!email || !email.includes('@')) {
-    setAuthStatus('メールアドレスを入力してください', false);
-    return;
-  }
-  setAuthStatus('登録中...', true);
-  try {
-    const res  = await fetch(
-      GAS_URL +
-      '?action=activateSubscriber' +
-      '&email=' + encodeURIComponent(email) +
-      '&subId=' + encodeURIComponent(subId)
-    );
-    const data = await res.json();
-    if (data.ok) {
-      setAuthStatus('登録完了！ログイン中...', false);
-      document.getElementById('ao-pp-email-input').value = '';
-      history.replaceState({}, '', location.pathname);
-      document.getElementById('ao-email-input').value = email;
-      await aoLogin();
-    } else {
-      setAuthStatus('エラー: ' + data.error, false);
-    }
-  } catch(err) {
-    setAuthStatus('通信エラー: ' + err.message, false);
-  }
-}
-
-// ================================================================
-//  ローカルキャッシュ用IndexedDB操作
-// ================================================================
-
-// HTMLをセッション情報込みでIndexedDBに保存
-// HTML cache functions removed - running directly on GitHub Pages
-
-(function detectPaypalReturn() {
-  const params = new URLSearchParams(location.search);
-  if (params.get('pp_cancel') === '1') {
-    // キャンセルして戻ってきた
-    history.replaceState({}, '', location.pathname);
-    setAuthStatus('購読をキャンセルしました', false);
-    return;
-  }
-  if (params.get('pp_return') !== '1') return;
-
-  // 購読完了して戻ってきた
-  const subId = params.get('subscription_id') || '';
-  console.log('[PayPal] 購読完了リダイレクト, subscription_id:', subId);
-
-  // 保存していたメールがあれば自動入力
-  const savedEmail = sessionStorage.getItem('ao_pending_email') || '';
-
-  // UIを購読完了パネルに切り替え
-  document.getElementById('ao-step-email').classList.add('ao-auth-hidden');
-  document.getElementById('ao-step-code').classList.add('ao-auth-hidden');
-  document.getElementById('ao-auth-paypal-wrap').classList.add('ao-auth-hidden');
-  document.getElementById('ao-auth-pp-return').classList.remove('ao-auth-hidden');
-
-  if (savedEmail) {
-    document.getElementById('ao-pp-email-input').value = savedEmail;
-    setAuthStatus('購読ありがとうございます！メールを確認して登録を完了してください', false);
-  } else {
-    setAuthStatus('購読ありがとうございます！', false);
-  }
-})();
-</script>
-<!-- ===================== /認証オーバーレイ ===================== -->
     <div class="header">
         <div>
             <div class="title">Ao v26.5.0 - Acoustic Perception Layer</div>
@@ -31006,9 +30612,12 @@ HumanLikeLanguageAcquisitionEngine.prototype.learnFromInput = function(text) {
         // window._aoAuthReady が true になるまで待機
         // (認証オーバーレイが showApp() を呼ぶと _aoStartApp() が実行される)
         function _aoDoStartApp() {
-                    const ao = new Being();
-                const saveManager = new PersonaSaveManager(ao);
-                ao.saveManager = saveManager;
+            if (window._aoAppStarted) return;
+            window._aoAppStarted = true;
+            const ao = new Being();
+            window.ao = ao;
+            const saveManager = new PersonaSaveManager(ao);
+            ao.saveManager = saveManager;
                 let isProcessing = false;
                 
         window.isProcessing = false;
@@ -33489,15 +33098,15 @@ class ImageRenderer {
 
         } // ── _aoDoStartApp 関数の終わり ──────────────────────────────
 
-        // ── 認証完了後に呼ばれる起動トリガー ──
-        window._aoStartApp = function() {
-            console.log('[Auth] 認証完了 → アプリ起動');
-            _aoDoStartApp();
-        };
+        // ── アプリ即時起動（DOMおよび全スクリプトの読み込み完了後に実行） ──
+        window.showApp = _aoDoStartApp;
+        window._aoStartApp = _aoDoStartApp;
 
-        // 既に認証済み(セッション復元)なら即時起動
-        if (window._aoAuthReady) {
-            _aoDoStartApp();
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            setTimeout(_aoDoStartApp, 0);
+        } else {
+            document.addEventListener('DOMContentLoaded', _aoDoStartApp);
+            window.addEventListener('load', _aoDoStartApp);
         }
     </script>
     
@@ -36700,12 +36309,7 @@ window.mreRender = async function(modality) {
 
         // ── 5. マルチモーダル出力レンダリング & DOM注入 (MRE Output) ──
         const appendDirectToChat = (title, metaText, mediaObj) => {
-            // アプリ画面が隠れている場合、強制表示
-            const overlay = document.getElementById('ao-auth-overlay');
-            if (overlay && overlay.style.display !== 'none') {
-                if (typeof showApp === 'function') showApp();
-                else overlay.style.display = 'none';
-            }
+
 
             // 既存のチャットバブルシステム (_aoAddMessage / addMessage) を呼び出し
             if (typeof window._aoAddMessage === 'function') {
